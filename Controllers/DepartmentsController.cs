@@ -57,12 +57,21 @@ public class DepartmentsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var department = await _context.Departments.FindAsync(id);
-        if (department != null)
+        var department = await _context.Departments
+            .Include(d => d.Courses)
+            .FirstOrDefaultAsync(d => d.Id == id);
+
+        if (department == null) return NotFound();
+
+        if (department.Courses.Any())
         {
-            _context.Departments.Remove(department);
-            await _context.SaveChangesAsync();
+            ModelState.AddModelError(string.Empty,
+                "Cannot delete this department because it still has assigned courses.");
+            return View("Delete", department);
         }
+
+        _context.Departments.Remove(department);
+        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 }

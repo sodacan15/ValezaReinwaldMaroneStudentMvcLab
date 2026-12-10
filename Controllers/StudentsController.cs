@@ -19,6 +19,17 @@ public class StudentsController : Controller
         return View(students);
     }
 
+    public async Task<IActionResult> Details(int id)
+    {
+        var student = await _context.Students
+            .Include(s => s.Enrollments)
+                .ThenInclude(e => e.Course)
+                    .ThenInclude(c => c!.Department)
+            .FirstOrDefaultAsync(s => s.Id == id);
+
+        return student == null ? NotFound() : View(student);
+    }
+
     public IActionResult Create() => View();
 
     [HttpPost]
