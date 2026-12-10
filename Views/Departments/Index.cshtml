@@ -1,0 +1,43 @@
+@model IEnumerable<StudentMvcLab.Models.Department>
+@{ ViewData["Title"] = "Departments"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Departments</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Add Department</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No departments found. Create one first before adding courses.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Department Name</th>
+                        <th>Total Courses</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td>@d.Id</td>
+                        <td class="fw-semibold">@d.Name</td>
+                        <td><span class="badge bg-info text-dark">@d.Courses.Count course(s)</span></td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@d.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

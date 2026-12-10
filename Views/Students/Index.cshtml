@@ -1,0 +1,59 @@
+@model IEnumerable<StudentMvcLab.Models.Student>
+@{ ViewData["Title"] = "Students"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Students</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Add Student</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No student records found.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Program</th>
+                        <th>Age</th>
+                        <th>Enrolled Subjects</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@s.Id</td>
+                        <td class="fw-semibold">@s.Name</td>
+                        <td>@s.Course</td>
+                        <td>@s.Age</td>
+                        <td>
+                            @if (s.Enrollments.Any())
+                            {
+                                foreach (var e in s.Enrollments.Where(e => e.Course != null))
+                                {
+                                    <span class="badge bg-primary me-1">@e.Course!.Title</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">None</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
